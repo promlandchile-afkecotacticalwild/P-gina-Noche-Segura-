@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NocheSegura | Asistencia Urbana y Emergencias 24/7</title>
+  <style>
+    :root {
+      --bg-primary: #0f1115;
+      --bg-secondary: #1a1e26;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent-blue: #3b82f6;
+      --accent-green: #14532d;
+      --accent-red: #dc2626;
+      --border-color: #272b36;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.25rem; margin-bottom: 0.5rem; color: #ffffff; }
+    header p { color: var(--text-muted); font-size: 1.1rem; }
+    .container { max-width: 1000px; margin: 3rem auto; padding: 0 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .card h2 { font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-blue); }
+    .btn-emergency {
+      display: block;
+      background: var(--accent-red);
+      color: white;
+      padding: 1.5rem;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      text-align: center;
+      font-size: 1.2rem;
+      transition: opacity 0.2s;
+    }
+    .btn-emergency:hover { opacity: 0.9; }
+    .institutional, .languages {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .languages ul { display: flex; list-style: none; gap: 1rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NocheSegura</h1>
+    <p>Protección Inteligente y Prevención Activa en Entornos Nocturnos</p>
+  </header>
+  <div class="container">
+    <div class="institutional">
+      <h2>Presentación Institucional</h2>
+      <p>Desarrollado por Promlandchile S.P.A. Sistema integral de asistencia urbana, prevención de riesgos y respuesta rápida ante emergencias en entornos nocturnos.</p>
+    </div>
+    
+    <div class="languages">
+      <h2>Cobertura Multilingüe (Turismo Seguro)</h2>
+      <ul>
+        <li>Español (ES)</li>
+        <li>Inglés (EN)</li>
+        <li>Francés (FR)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="text-align: center;">
+      <h2>Acción de Emergencia Inmediata</h2>
+      <a href="tel:133" class="btn-emergency">Llamar a Carabineros (133)</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Red de Confianza</h2>
+        <p>Enlace directo y notificaciones automáticas con tus contactos seleccionados en caso de situaciones de riesgo durante el desplazamiento.</p>
+      </div>
+      <div class="card">
+        <h2>Caja Negra GPS</h2>
+        <p>Registro local cifrado y persistente de geolocalización, acelerometría e interacciones clave para auditoría segura.</p>
+      </div>
+      <div class="card">
+        <h2>Asistencia en Ruta y Retorno</h2>
+        <p>Monitoreo proactivo con alertas de desviación, cálculo dinámico de tiempos de llegada y confirmación de arribo a destino.</p>
+      </div>
+      <div class="card">
+        <h2>Emergencias Públicas a 1 Clic</h2>
+        <p>Activación rápida de protocolos públicos y privados con envío de ubicación en tiempo real mediante un único comando en pantalla.</p>
+      </div>
+      <div class="card">
+        <h2>Prevención de Sumisión Química</h2>
+        <p>Protocolos de acción rápida, información de asistencia médica de urgencia y guías de actuación ante sospecha de sumisión.</p>
+      </div>
+      <div class="card">
+        <h2>Teclado Inteligente On-Device</h2>
+        <p>Acceso rápido a comandos de voz y claves de seguridad silenciosas integradas directamente en el dispositivo.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
