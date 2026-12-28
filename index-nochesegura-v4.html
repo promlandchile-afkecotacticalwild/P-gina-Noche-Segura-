@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NocheSegura / Modo Carrete v4 | Ecosistema Unificado — Promlandchile S.P.A.</title>
+<meta name="description" content="NocheSegura / Modo Carrete v4: ecosistema omnicanal unificado de prevención activa en Santiago, Chile. Emergencias 131/132/133/134/1455, Patrullaje Municipal, Asistencia Vehicular en Ruta, WhatsApp Business API, Caja Negra GPS, Teclado IA On-Device, El Bajón, Co-Branding Sernatur/BancoEstado/Movistar y Soporte Consular en 7 idiomas." />
+<style>
+:root{--bg-deep:#05080f;--bg-surface:#0b1120;--bg-card:#111827;--bg-card-hover:#172033;--border:#1e293b;--border-bright:#334155;--text-main:#f8fafc;--text-muted:#94a3b8;--text-dim:#64748b;--cyan:#06b6d4;--cyan-glow:rgba(6,182,212,.22);--wa-green:#22c55e;--wa-dark:#0b141a;--wa-bubble-in:#202c33;--wa-bubble-out:#005c4b;--amber:#f59e0b;--danger:#ef4444;--danger-glow:rgba(239,68,68,.22);--indigo:#6366f1;--sernatur:#0ea5e9;--bancoestado:#f97316;--movistar:#00a9e0;--sernameg:#a855f7;--radius:16px;--radius-sm:10px;--shadow:0 20px 45px rgba(0,0,0,.55);--max-w:1200px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;background:radial-gradient(circle at 12% 8%,rgba(6,182,212,.12),transparent 36%),radial-gradient(circle at 88% 12%,rgba(34,197,94,.09),transparent 34%),radial-gradient(circle at 50% 85%,rgba(99,102,241,.08),transparent 40%),var(--bg-deep);color:var(--text-main);line-height:1.58;min-height:100vh}
+a{color:inherit}
+.container{width:min(var(--max-w),92%);margin:0 auto}
+.ns-header{position:sticky;top:0;z-index:1000;background:rgba(5,8,15,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.ns-nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px;padding:.45rem 0}
+.ns-brand{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;font-weight:800;white-space:nowrap;flex-shrink:0}
+.ns-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--wa-green));display:grid;place-items:center;color:#05080f;font-weight:900;font-size:.95rem;box-shadow:0 0 18px var(--cyan-glow)}
+.ns-brand span small{display:block;font-size:.66rem;font-weight:600;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.ns-nav{display:flex;align-items:center;gap:1rem;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.ns-nav::-webkit-scrollbar{display:none}
+.ns-nav a{text-decoration:none;font-size:.84rem;font-weight:600;color:var(--text-muted);transition:color .2s}
+.ns-nav a:hover{color:var(--text-main)}
+.ns-nav-cta{display:inline-flex;align-items:center;gap:.4rem;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.5);color:#fca5a5!important;padding:.4rem .85rem;border-radius:999px;font-size:.78rem!important;font-weight:700!important;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.ns-nav-cta:hover{background:var(--danger);color:#fff!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.76rem 1.25rem;border-radius:12px;font-weight:700;font-size:.92rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),#0284c7);color:#04101c;box-shadow:0 8px 24px var(--cyan-glow)}
+.btn-wa{background:linear-gradient(135deg,var(--wa-green),#16a34a);color:#05130a;box-shadow:0 8px 24px rgba(34,197,94,.22)}
+.btn-outline{background:rgba(15,23,42,.65);border-color:var(--border-bright);color:var(--text-main)}
+.btn-outline:hover{background:var(--bg-card-hover)}
+.hero{padding:4rem 0 3.25rem;border-bottom:1px solid var(--border)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2.25rem;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.3);padding:.32rem .8rem;border-radius:999px;margin-bottom:1rem}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--wa-green);box-shadow:0 0 10px var(--wa-green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.25)}}
+.hero h1{font-size:clamp(2rem,4.4vw,3.45rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:1rem}
+.hero h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--wa-green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{font-size:1.03rem;color:var(--text-muted);max-width:60ch;margin-bottom:1.5rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.75rem}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.metric{background:rgba(17,24,39,.72);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.8rem .95rem}
+.metric strong{display:block;font-size:1.2rem;color:var(--text-main)}
+.metric span{font-size:.76rem;color:var(--text-muted)}
+.phone-frame{background:linear-gradient(180deg,#1e293b,#0f172a);border:1px solid var(--border-bright);border-radius:28px;padding:11px;box-shadow:var(--shadow);max-width:385px;margin:0 auto}
+.phone-screen{background:var(--wa-dark);border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;height:490px}
+.wa-top{background:#1f2c34;padding:.7rem .95rem;display:flex;align-items:center;gap:.7rem;border-bottom:1px solid rgba(255,255,255,.05)}
+.wa-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--wa-green),var(--cyan));display:grid;place-items:center;color:#041008;font-weight:900;font-size:.8rem}
+.wa-top-info strong{display:block;font-size:.88rem;line-height:1.2}
+.wa-top-info small{color:var(--wa-green);font-size:.7rem}
+.wa-chat{flex:1;padding:.85rem;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem;background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:18px 18px}
+.bubble{max-width:88%;padding:.55rem .75rem;border-radius:12px;font-size:.8rem;line-height:1.42}
+.bubble.in{background:var(--wa-bubble-in);align-self:flex-start;border-top-left-radius:3px}
+.bubble.out{background:var(--wa-bubble-out);align-self:flex-end;border-top-right-radius:3px}
+.bubble time{display:block;text-align:right;font-size:.63rem;color:rgba(255,255,255,.55);margin-top:.2rem}
+.wa-chips{padding:.55rem;background:#141d24;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-wrap:wrap;gap:.35rem}
+.wa-chip{background:#1f2c34;color:var(--cyan);border:1px solid rgba(6,182,212,.35);border-radius:999px;padding:.3rem .6rem;font-size:.7rem;font-weight:700;cursor:pointer;transition:background .15s}
+.wa-chip:hover{background:rgba(6,182,212,.2)}
+section{padding:3.8rem 0}
+.sec-alt{background:rgba(11,17,32,.65);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 2.25rem}
+.sec-head .eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:.45rem;display:block}
+.sec-head h2{font-size:clamp(1.6rem,3.1vw,2.35rem);letter-spacing:-.02em;margin-bottom:.6rem}
+.sec-head p{color:var(--text-muted);font-size:.97rem}
+.emg-grid,.blocks-grid,.cobrand-grid,.nodes-grid,.assist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.emg-card{background:linear-gradient(145deg,rgba(17,24,39,.96),rgba(15,23,42,.85));border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s;display:flex;flex-direction:column;gap:.32rem}
+.emg-card:hover{border-color:var(--danger);transform:translateY(-2px);box-shadow:0 12px 28px var(--danger-glow)}
+.emg-card.emg-sernameg{border-color:rgba(168,85,247,.38)}
+.emg-card.emg-sernameg:hover{border-color:var(--sernameg);box-shadow:0 12px 28px rgba(168,85,247,.25)}
+.emg-card.emg-sernameg .emg-num{color:#c084fc}
+.emg-card.emg-municipal{border-color:rgba(6,182,212,.38)}
+.emg-card.emg-municipal:hover{border-color:var(--cyan);box-shadow:0 12px 28px var(--cyan-glow)}
+.emg-card.emg-municipal .emg-num{color:var(--cyan);font-size:1.38rem}
+.emg-num{font-size:1.95rem;font-weight:900;color:#f87171;line-height:1.1}
+.emg-card strong{font-size:1rem}
+.emg-card span{font-size:.82rem;color:var(--text-muted)}
+.emg-tag{margin-top:auto;padding-top:.4rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim)}
+.assist-card{background:linear-gradient(155deg,rgba(17,24,39,.95),rgba(15,23,42,.88));border:1px solid var(--border-bright);border-radius:var(--radius);padding:1.3rem;display:flex;flex-direction:column;gap:.45rem;transition:border-color .2s,transform .2s}
+.assist-card:hover{border-color:var(--amber);transform:translateY(-2px)}
+.assist-badge{display:inline-flex;align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fde68a;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.35);padding:.2rem .55rem;border-radius:6px}
+.assist-card h3{font-size:1.06rem}
+.assist-card p{font-size:.84rem;color:var(--text-muted)}
+.assist-meta{margin-top:auto;padding-top:.45rem;font-size:.75rem;font-weight:700;color:var(--wa-green)}
+.pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem;margin-bottom:1.75rem}
+.pipe-step,.block-card,.node-card,.spec-box{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem}
+.pipe-num{width:26px;height:26px;border-radius:8px;background:rgba(6,182,212,.14);border:1px solid rgba(6,182,212,.4);color:var(--cyan);font-weight:800;font-size:.78rem;display:grid;place-items:center;margin-bottom:.6rem}
+.pipe-step h3{font-size:.93rem;margin-bottom:.3rem}
+.pipe-step p{font-size:.8rem;color:var(--text-muted)}
+.api-specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
+.spec-box{padding:.95rem 1.05rem;background:rgba(15,23,42,.8)}
+.spec-box small{color:var(--wa-green);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}
+.spec-box strong{display:block;margin-top:.15rem;font-size:.95rem}
+.spec-box p{font-size:.78rem;color:var(--text-muted);margin-top:.2rem}
+.block-card{display:flex;flex-direction:column;gap:.55rem;transition:border-color .2s,transform .2s}
+.block-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.block-tag{display:inline-flex;align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:6px;background:rgba(6,182,212,.12);color:var(--cyan)}
+.block-card h3{font-size:1.08rem;line-height:1.28}
+.block-card p{font-size:.84rem;color:var(--text-muted)}
+.block-card ul,.cobrand-list{list-style:none;display:flex;flex-direction:column;gap:.3rem;margin-top:.2rem}
+.block-card li,.cobrand-list li{font-size:.8rem;color:#cbd5e1;padding-left:.95rem;position:relative}
+.block-card li::before{content:"•";color:var(--wa-green);position:absolute;left:0;font-weight:900}
+.cobrand-list li::before{content:"✓";color:var(--wa-green);position:absolute;left:0;font-weight:900}
+.cobrand-card{background:linear-gradient(160deg,rgba(17,24,39,.96),rgba(11,17,32,.92));border:1px solid var(--border-bright);border-radius:var(--radius);padding:1.45rem;display:flex;flex-direction:column;gap:.65rem;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.cobrand-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px}
+.cobrand-card:hover{transform:translateY(-3px)}
+.cobrand-card.sernatur::before{background:linear-gradient(90deg,var(--sernatur),var(--wa-green))}
+.cobrand-card.sernatur:hover{border-color:var(--sernatur);box-shadow:0 16px 32px rgba(14,165,233,.16)}
+.cobrand-card.bancoestado::before{background:linear-gradient(90deg,var(--bancoestado),var(--sernameg))}
+.cobrand-card.bancoestado:hover{border-color:var(--bancoestado);box-shadow:0 16px 32px rgba(249,115,22,.16)}
+.cobrand-card.movistar::before{background:linear-gradient(90deg,var(--movistar),var(--indigo))}
+.cobrand-card.movistar:hover{border-color:var(--movistar);box-shadow:0 16px 32px rgba(0,169,224,.16)}
+.cobrand-badge{display:inline-flex;align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.22rem .6rem;border-radius:999px;border:1px solid var(--border-bright)}
+.sernatur .cobrand-badge{color:#7dd3fc;background:rgba(14,165,233,.14);border-color:rgba(14,165,233,.4)}
+.bancoestado .cobrand-badge{color:#fdba74;background:rgba(249,115,22,.14);border-color:rgba(249,115,22,.4)}
+.movistar .cobrand-badge{color:#67e8f9;background:rgba(0,169,224,.14);border-color:rgba(0,169,224,.4)}
+.cobrand-card h3{font-size:1.12rem}
+.cobrand-slogan{font-size:.86rem;font-weight:700;font-style:italic}
+.cobrand-card p{font-size:.84rem;color:var(--text-muted)}
+.cobrand-foot{margin-top:auto;padding-top:.7rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:.74rem;color:var(--text-dim);font-weight:700}
+.pilot-banner{margin-top:2rem;background:linear-gradient(135deg,rgba(6,182,212,.14),rgba(34,197,94,.12));border:1px solid rgba(6,182,212,.4);border-radius:var(--radius);padding:1.75rem;display:grid;grid-template-columns:1.3fr .7fr;gap:1.5rem;align-items:center}
+.pilot-banner h3{font-size:1.25rem;margin-bottom:.4rem}
+.pilot-banner p{color:#cbd5e1;font-size:.9rem}
+.pilot-stats{display:flex;gap:.85rem;justify-content:flex-end;flex-wrap:wrap}
+.pilot-stat{background:rgba(5,8,15,.65);border:1px solid var(--border-bright);border-radius:12px;padding:.75rem 1rem;text-align:center;min-width:110px}
+.pilot-stat strong{display:block;font-size:1.18rem;color:var(--wa-green)}
+.pilot-stat span{font-size:.74rem;color:var(--text-muted)}
+.kb-box{background:linear-gradient(135deg,rgba(99,102,241,.14),rgba(17,24,39,.95));border:1px solid rgba(99,102,241,.4);border-radius:var(--radius);padding:1.75rem;display:grid;grid-template-columns:1.1fr .9fr;gap:1.5rem;align-items:center}
+.kb-box h3{font-size:1.3rem;margin-bottom:.45rem}
+.kb-box p{font-size:.9rem;color:#cbd5e1;margin-bottom:.85rem}
+.kb-demo{background:#05080f;border:1px solid var(--border-bright);border-radius:12px;padding:1.1rem;display:flex;flex-direction:column;gap:.65rem}
+.kb-demo input{width:100%;padding:.65rem .85rem;border-radius:8px;border:1px solid var(--border-bright);background:#111827;color:var(--text-main);font-size:.88rem}
+.kb-result{font-size:.82rem;padding:.6rem .75rem;border-radius:8px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:#86efac}
+.kb-result.warn{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.45);color:#fde68a}
+.filter-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:.55rem;margin-bottom:1.5rem}
+.filter-btn{background:var(--bg-card);border:1px solid var(--border-bright);color:var(--text-muted);padding:.44rem .95rem;border-radius:999px;font-size:.82rem;font-weight:700;cursor:pointer}
+.filter-btn.active,.filter-btn:hover{background:rgba(245,158,11,.16);border-color:var(--amber);color:#fde68a}
+.node-card{display:flex;flex-direction:column;gap:.4rem}
+.node-badge{font-size:.7rem;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.08em}
+.node-card h3{font-size:1.02rem}
+.node-card p{font-size:.82rem;color:var(--text-muted)}
+.node-meta{font-size:.76rem;color:var(--wa-green);font-weight:700;margin-top:auto;padding-top:.35rem}
+.lang-box{background:var(--bg-card);border:1px solid var(--border-bright);border-radius:var(--radius);padding:1.75rem;max-width:900px;margin:0 auto}
+.lang-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.25rem;justify-content:center}
+.lang-btn{background:var(--bg-surface);border:1px solid var(--border);color:var(--text-muted);padding:.42rem .9rem;border-radius:999px;font-weight:700;font-size:.82rem;cursor:pointer}
+.lang-btn.active{background:var(--cyan);color:#04101c;border-color:var(--cyan)}
+.lang-preview{background:var(--bg-deep);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.35rem}
+.lang-preview h3{font-size:1.18rem;margin-bottom:.45rem}
+.lang-preview p{color:var(--text-muted);font-size:.92rem;margin-bottom:.75rem}
+.lang-tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.lang-tag{font-size:.74rem;font-weight:700;padding:.22rem .6rem;border-radius:6px;background:rgba(34,197,94,.14);color:#86efac}
+footer{border-top:1px solid var(--border);background:#04060b;padding:2.6rem 0 2rem;color:var(--text-muted);font-size:.84rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.75rem;margin-bottom:1.75rem}
+footer h4{color:var(--text-main);margin-bottom:.55rem;font-size:.94rem}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.65rem;font-size:.76rem;color:var(--text-dim)}
+@media(max-width:1024px){.hero-grid,.pilot-banner,.kb-box,.footer-grid{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.emg-grid,.blocks-grid,.cobrand-grid,.nodes-grid,.assist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.api-specs{grid-template-columns:repeat(2,minmax(0,1fr))}.pilot-stats{justify-content:flex-start}}
+@media(max-width:640px){.pipeline,.emg-grid,.blocks-grid,.cobrand-grid,.nodes-grid,.assist-grid,.api-specs,.hero-metrics{grid-template-columns:1fr}.ns-nav{display:none}}
+</style>
+</head>
+<body>
+<header class="ns-header">
+  <div class="container ns-nav-wrap">
+    <a href="#inicio" class="ns-brand">
+      <div class="ns-logo">NS</div>
+      <span>NocheSegura<small>Modo Carrete · v4 Unificado</small></span>
+    </a>
+    <nav class="ns-nav" aria-label="Navegación principal">
+      <a href="#emergencias">Emergencias</a>
+      <a href="#asistencia-vehicular">Auxilio Vehicular</a>
+      <a href="#whatsapp-api">WhatsApp API</a>
+      <a href="#teclado-ia">Teclado IA</a>
+      <a href="#cobranding">Co-Branding</a>
+      <a href="#el-bajon">El Bajón</a>
+      <a href="#consular">Consular</a>
+    </nav>
+    <a href="#emergencias" class="ns-nav-cta">☎ 131 / 133 / 1455</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker"><span class="pulse-dot"></span> Prevención Activa Omnicanal · v4 Optimizado · Santiago, Chile</div>
+        <h1>Tu capa inteligente de <span class="grad">protección nocturna</span> en tiempo real</h1>
+        <p class="lead"><strong>NocheSegura / Modo Carrete</strong> integra <strong>WhatsApp Business API</strong>, <strong>QR Dinámicos</strong>, <strong>IA On-Device</strong>, <strong>Asistencia Vehicular en Ruta</strong>, <strong>Caja Negra GPS (&lt;5%)</strong>, <strong>El Bajón</strong>, emergencias (131–134, <strong>SernamEG 1455</strong> y Patrullaje Municipal) y soporte consular en 7 idiomas.</p>
+        <div class="hero-actions">
+          <a href="#asistencia-vehicular" class="btn btn-primary">Auxilio Vehicular</a>
+          <a href="#whatsapp-api" class="btn btn-wa">WhatsApp API</a>
+          <a href="#emergencias" class="btn btn-outline">Centrales 1 Clic</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric"><strong>&lt;5%</strong><span>Disparo Caja Negra GPS</span></div>
+          <div class="metric"><strong>7 Idiomas</strong><span>Turistas &amp; Consular</span></div>
+          <div class="metric"><strong>30–60 días</strong><span>Piloto Acotado Medible</span></div>
+        </div>
+      </div>
+      <div class="phone-frame" aria-label="Simulador interactivo de WhatsApp Business API">
+        <div class="phone-screen">
+          <div class="wa-top">
+            <div class="wa-avatar">NS</div>
+            <div class="wa-top-info"><strong>NocheSegura Oficial ✓</strong><small>API verificada · 24/7</small></div>
+          </div>
+          <div class="wa-chat" id="waChat">
+            <div class="bubble in">👋 ¡Hola! Conectado a <strong>NocheSegura / Modo Carrete v4</strong> vía WhatsApp Business API. Toca una opción para probar los flujos:<time>03:16</time></div>
+          </div>
+          <div class="wa-chips">
+            <button class="wa-chip" data-flow="trayecto">🛡️ Trayecto</button>
+            <button class="wa-chip" data-flow="cajanegra">🔋 GPS &lt;5%</button>
+            <button class="wa-chip" data-flow="vehicular">🚗 Auxilio</button>
+            <button class="wa-chip" data-flow="bajon">🍔 El Bajón</button>
+            <button class="wa-chip" data-flow="sernameg">💜 1455</button>
+            <button class="wa-chip" data-flow="sos">🚨 SOS</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="emergencias">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Derivación Geolocalizada · 1 Clic</span>
+        <h2>Centrales de Emergencia y Seguridad Pública en Chile</h2>
+        <p>Cada alerta adjunta coordenadas GPS, referencia de entorno y estado de batería para agilizar la respuesta.</p>
+      </div>
+      <div class="emg-grid">
+        <a href="tel:131" class="emg-card"><div class="emg-num">131</div><strong>SAMU / Ambulancia</strong><span>Urgencias médicas, intoxicaciones o sospecha de sumisión química.</span><div class="emg-tag">☎ Atención Médica 24/7</div></a>
+        <a href="tel:132" class="emg-card"><div class="emg-num">132</div><strong>Bomberos de Chile</strong><span>Rescates, accidentes en la vía pública y emergencias operativas.</span><div class="emg-tag">☎ Rescate Operativo 24/7</div></a>
+        <a href="tel:133" class="emg-card"><div class="emg-num">133 / 149</div><strong>Carabineros de Chile</strong><span>Delitos flagrantes, Plan Cuadrante y Fono Familia (149).</span><div class="emg-tag">☎ Orden y Seguridad</div></a>
+        <a href="tel:134" class="emg-card"><div class="emg-num">134</div><strong>PDI / JENAEX</strong><span>Investigación, hurtos y apoyo a extranjeros por documentos.</span><div class="emg-tag">☎ Investigación &amp; Turistas</div></a>
+        <a href="tel:1455" class="emg-card emg-sernameg"><div class="emg-num">1455</div><strong>Fono SernamEG</strong><span>Orientación y asistencia confidencial ante violencia contra la mujer.</span><div class="emg-tag">☎ Línea Gratuita 24/7</div></a>
+        <a href="#whatsapp-api" class="emg-card emg-municipal"><div class="emg-num">Patrullaje Municipal</div><strong>Seguridad Municipal / Cuadrante</strong><span>Enlace geolocalizado con patrullaje preventivo y televigilancia comunal.</span><div class="emg-tag">☎ Derivación por Comuna (GPS)</div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="asistencia-vehicular" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Movilidad Segura · 24/7 Urbano e Interurbano</span>
+        <h2>Asistencia en Ruta y Auxilio Vehicular</h2>
+        <p>Articulación rápida de auxilio en carretera y ciudad para resolver imprevistos mecánicos o de retorno sin quedar expuesto en horarios nocturnos.</p>
+      </div>
+      <div class="assist-grid">
+        <article class="assist-card"><span class="assist-badge">Remolque &amp; Traslado</span><h3>Grúas y Rescate Vehicular</h3><p>Despacho geolocalizado de grúa plataforma y rescate en bermas, accesos complejos o estacionamientos subterráneos.</p><div class="assist-meta">☎ Cobertura RM &amp; Rutas Interurbanas</div></article>
+        <article class="assist-card"><span class="assist-badge">En Terreno</span><h3>Auxilio Mecánico Ligero</h3><p>Diagnóstico preventivo, revisión básica de fallas de encendido, correas o fugas para retomar la marcha o coordinar traslado.</p><div class="assist-meta">☎ Asistencia Preventiva 24/7</div></article>
+        <article class="assist-card"><span class="assist-badge">Emergencia Vial</span><h3>Neumáticos y Combustible</h3><p>Asistencia para cambio de neumático por repuesto, calibración segura en estación iluminada y suministro de combustible de emergencia.</p><div class="assist-meta">☎ Estaciones de Servicio Verificadas</div></article>
+        <article class="assist-card"><span class="assist-badge">Energía</span><h3>Puente y Carga de Batería</h3><p>Arranque asistido con booster certificado y verificación de carga para vehículos detenidos en vía pública o estacionamientos.</p><div class="assist-meta">☎ Respuesta Rápida Geolocalizada</div></article>
+        <article class="assist-card"><span class="assist-badge">Cerrajería Vial</span><h3>Apertura de Chapas</h3><p>Servicio autorizado de apertura de vehículos sin daños ante extravío o llaves encerradas al interior del habitáculo.</p><div class="assist-meta">☎ Validación de Identidad y Titularidad</div></article>
+        <article class="assist-card"><span class="assist-badge">Retorno Seguro</span><h3>Conductor de Reemplazo</h3><p>Traslado del conductor y su vehículo a domicilio mediante personal verificado y monitoreo en vivo con la Red de Confianza.</p><div class="assist-meta">☎ Integrado con Caja Negra GPS</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="whatsapp-api">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Infraestructura Tecnológica</span>
+        <h2>Arquitectura WhatsApp Business API</h2>
+        <p>Operación omnicanal sin fricción: activa sesiones desde QR Dinámicos en terreno, coordina alertas y resguarda la privacidad.</p>
+      </div>
+      <div class="pipeline">
+        <div class="pipe-step"><div class="pipe-num">01</div><h3>QR Dinámico</h3><p>Barras, mesas, hoteles y locales 24/7 inician sesión con metadatos de ubicación.</p></div>
+        <div class="pipe-step"><div class="pipe-num">02</div><h3>Meta Cloud API</h3><p>Webhooks seguros TLS 1.3 con plantillas verificadas y botones interactivos.</p></div>
+        <div class="pipe-step"><div class="pipe-num">03</div><h3>Motor &amp; IA Local</h3><p>Detección de idioma, batería (&lt;5%), desvío de ruta e IA On-Device.</p></div>
+        <div class="pipe-step"><div class="pipe-num">04</div><h3>Enrutador Alertas</h3><p>Deriva a Red de Confianza, Puntos Seguros, 131–134, 1455 o embajadas.</p></div>
+        <div class="pipe-step"><div class="pipe-num">05</div><h3>Analítica Anónima</h3><p>Reportes agregados para locatarios, marcas ESG y contrapartes públicas.</p></div>
+      </div>
+      <div class="api-specs">
+        <div class="spec-box"><small>Resiliencia</small><strong>Zero-Rating &amp; SMS</strong><p>Preparado para exención de datos con telcos y fallback sin señal.</p></div>
+        <div class="spec-box"><small>Privacidad</small><strong>Consentimiento Explícito</strong><p>Ubicación compartida solo por acción del usuario; cero exposición indebida.</p></div>
+        <div class="spec-box"><small>Cobertura</small><strong>7 Idiomas</strong><p>Detección o selección manual: ES, EN, PT, FR, DE, IT y HE.</p></div>
+        <div class="spec-box"><small>Escalabilidad</small><strong>+150.000 Usuarios</strong><p>Arquitectura serverless para picos nocturnos (jueves a domingo).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bloques" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Ecosistema Completo</span>
+        <h2>Los 9 Bloques Operativos de NocheSegura</h2>
+        <p>Arquitectura modular que articula prevención personal, movilidad segura, gastronomía nocturna y alianzas B2B.</p>
+      </div>
+      <div class="blocks-grid">
+        <article class="block-card"><span class="block-tag">Bloque 01</span><h3>Red de Confianza</h3><p>Acompañamiento preventivo desde la salida hasta la llegada a casa.</p><ul><li>Avisos automáticos a contactos clave.</li><li>Trayecto compartido en tiempo real.</li><li>Confirmación de llegada con 1 clic.</li></ul></article>
+        <article class="block-card"><span class="block-tag">Bloque 02</span><h3>Caja Negra GPS (&lt;5%)</h3><p>Mitigación ante descarga, desconexión o desvío no confirmado.</p><ul><li>Disparo automático vía WhatsApp/SMS.</li><li>Última ubicación verificada + mapa.</li><li>Referencia de Puntos Seguros cercanos.</li></ul></article>
+        <article class="block-card"><span class="block-tag">Bloque 03</span><h3>Asistencia Vehicular</h3><p>Respaldo continuo urbano e interurbano.</p><ul><li>Grúas, mecánica, neumáticos y batería.</li><li>Apertura de chapas y conductor reemplazo.</li><li>Estaciones de servicio y terminales 24/7.</li></ul></article>
+        <article class="block-card"><span class="block-tag">Bloque 04</span><h3>Emergencias (1 Clic)</h3><p>Derivación geolocalizada para no saturar líneas vitales.</p><ul><li>SAMU (131), Bomberos (132), Carabineros (133/149).</li><li>PDI (134) y Fono SernamEG (1455).</li><li>Patrullaje Municipal por comuna.</li></ul></article>
+        <article class="block-card"><span class="block-tag">Bloque 05</span><h3>Puntos Seguros QR</h3><p>Red auditada en bares, hoteles y comercios aliados.</p><ul><li>Señalética removible en mesas y barras.</li><li>Activación inmediata sin descargar apps.</li><li>Apoyo ante sumisión química o extravío.</li></ul></article>
+        <article class="block-card"><span class="block-tag">Bloque 06</span><h3>El Bajón y Pausa</h3><p>Alimentación, hidratación y descanso (01:00–06:00 AM).</p><ul><li>Locales gastronómicos y minimarkets 24/7.</li><li>Pausas contra fatiga al volante.</li><li>Espacios iluminados de espera segura.</li></ul></article>
+        <article class="block-card"><span class="block-tag">Bloque 07</span><h3>Teclado IA On-Device</h3><p>Protección digital y financiera procesada localmente.</p><ul><li>Retos cognitivos ante transferencias impulsivas.</li><li>Prevención de mensajes de riesgo.</li><li>Sin custodia ni acceso a fondos.</li></ul></article>
+        <article class="block-card"><span class="block-tag">Bloque 08</span><h3>Soporte Consular</h3><p>Atención a turistas y viajeros sin barreras idiomáticas.</p><ul><li>7 idiomas: ES, EN, PT, FR, DE, IT y HE.</li><li>Guía ante robo/extravío de pasaporte.</li><li>Enlace PDI (JENAEX) y embajadas.</li></ul></article>
+        <article class="block-card"><span class="block-tag">Bloque 09</span><h3>Alianzas B2B &amp; Piloto</h3><p>Sostenibilidad con co-branding contextual y ESG.</p><ul><li>Promociones, eventos y convenios.</li><li>Piloto de 30–60 días (5K–10K personas).</li><li>Dashboards anónimos de impacto.</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="teclado-ia">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Protección Digital y Financiera · On-Device</span>
+        <h2>Teclado Inteligente con IA y Retos Cognitivos</h2>
+        <p>Procesado 100% en el dispositivo para frenar transferencias bancarias impulsivas y mensajes comprometidos durante la madrugada.</p>
+      </div>
+      <div class="kb-box">
+        <div>
+          <h3>Capa Preventiva antes de Enviar o Transferir</h3>
+          <p>En horarios críticos (00:00–06:00 AM), el teclado detecta montos inusuales o palabras de riesgo y despliega un reto cognitivo breve antes de habilitar el envío. Cero envío de datos bancarios a servidores externos.</p>
+          <ul class="cobrand-list">
+            <li>Interrupción preventiva ante transferencias impulsivas.</li>
+            <li>Filtro de mensajes comprometidos hacia contactos clave.</li>
+            <li>Procesamiento On-Device con privacidad garantizada.</li>
+          </ul>
+        </div>
+        <div class="kb-demo">
+          <label for="kbInput" style="font-size:.78rem;color:var(--text-muted);font-weight:700;">Simula un texto o monto nocturno:</label>
+          <input id="kbInput" type="text" placeholder="Ej: transferir 250000 o mensaje urgente..." />
+          <div id="kbResult" class="kb-result">✅ Estado: Escritura normal. El filtro IA On-Device monitorea localmente.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cobranding" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Alianzas Estratégicas y Co-Branding</span>
+        <h2>Co-Branding Institucional: Sernatur, BancoEstado y Movistar</h2>
+        <p>Tarjetas modulares para integrar respaldo público, inclusión femenina y conectividad de emergencia.</p>
+      </div>
+      <div class="cobrand-grid">
+        <article class="cobrand-card sernatur">
+          <span class="cobrand-badge">Co-Branding · Turismo Seguro</span>
+          <h3>NocheSegura × Sernatur</h3>
+          <div class="cobrand-slogan">“Turismo Seguro y Protegido”</div>
+          <p>Alianza institucional con el Servicio Nacional de Turismo para proteger a visitantes en polos nocturnos de la RM.</p>
+          <ul class="cobrand-list">
+            <li>Asistencia turística en 7 idiomas vía WhatsApp.</li>
+            <li>QR Dinámicos en hoteles y oficinas turísticas.</li>
+            <li>Caja Negra GPS y enlace PDI / JENAEX (134).</li>
+            <li>Reportes periódicos de impacto turístico.</li>
+          </ul>
+          <div class="cobrand-foot"><span>Sin inversión monetaria</span><span>RM · +50 Puntos</span></div>
+        </article>
+        <article class="cobrand-card bancoestado">
+          <span class="cobrand-badge">Co-Branding · Enfoque Mujer</span>
+          <h3>NocheSegura × BancoEstado / CreceMujer</h3>
+          <div class="cobrand-slogan">“Caminamos Juntas, Vuelve Segura”</div>
+          <p>Integración de sostenibilidad e inclusión femenina junto a CreceMujer y la red territorial de BancoEstado.</p>
+          <ul class="cobrand-list">
+            <li>Mapeo de sucursales, cajeros y CajaVecina 24/7.</li>
+            <li>Acceso 1 clic a SernamEG (1455) y Fono Familia (149).</li>
+            <li>Alerta automática Caja Negra GPS (&lt;5%).</li>
+            <li>Métricas ESG/RSE con perspectiva de género.</li>
+          </ul>
+          <div class="cobrand-foot"><span>Partner Operativo ESG</span><span>+100K Usuarias</span></div>
+        </article>
+        <article class="cobrand-card movistar">
+          <span class="cobrand-badge">Co-Branding · Conectividad ESG</span>
+          <h3>NocheSegura × Movistar Chile</h3>
+          <div class="cobrand-slogan">“Conectados y Seguros en la Noche”</div>
+          <p>Partner tecnológico oficial de conectividad y resiliencia de red para emergencias incluso sin saldo móvil.</p>
+          <ul class="cobrand-list">
+            <li>Zero-Rating en WhatsApp para funciones SOS.</li>
+            <li>Mapeo de puntos Wi-Fi seguros y sucursales.</li>
+            <li>Respaldo de red para alertas Caja Negra GPS.</li>
+            <li>Liderazgo en innovación digital con propósito.</li>
+          </ul>
+          <div class="cobrand-foot"><span>Partner Tecnológico B2B</span><span>Zero-Rating</span></div>
+        </article>
+      </div>
+      <div class="pilot-banner">
+        <div>
+          <h3>Propuesta de Piloto Acotado y Medible</h3>
+          <p>Validación en polos de alta afluencia (Providencia, Plaza Ñuñoa, Lastarria, Las Condes y Vitacura) midiendo activaciones, retornos seguros y derivaciones con datos 100% anónimos.</p>
+        </div>
+        <div class="pilot-stats">
+          <div class="pilot-stat"><strong>30–60</strong><span>Días operativos</span></div>
+          <div class="pilot-stat"><strong>5K–10K</strong><span>Personas alcance</span></div>
+          <div class="pilot-stat"><strong>100%</strong><span>Datos anónimos</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="el-bajon">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Mapa Preventivo Nocturno · 01:00 a 06:00 AM</span>
+        <h2>El Bajón y Puntos de Pausa</h2>
+        <p>Nodos físicos de hidratación, alimentación, carga de batería y descanso seguro en la Región Metropolitana.</p>
+      </div>
+      <div class="filter-bar" role="tablist" aria-label="Filtrar puntos de pausa">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="bajon">El Bajón 24/7</button>
+        <button class="filter-btn" data-filter="pausa">Café &amp; Pausa</button>
+        <button class="filter-btn" data-filter="ruta">Estaciones en Ruta</button>
+        <button class="filter-btn" data-filter="salud">Resguardo &amp; Salud</button>
+      </div>
+      <div class="nodes-grid" id="nodesGrid">
+        <div class="node-card" data-cat="bajon"><span class="node-badge">El Bajón 24/7</span><h3>Corredor Manuel Montt · Providencia</h3><p>Locales gastronómicos con QR dinámico, agua gratuita y zona de espera segura.</p><div class="node-meta">☎ Abierto 22:00–06:00 · Punto Seguro</div></div>
+        <div class="node-card" data-cat="pausa"><span class="node-badge">Café &amp; Pausa</span><h3>Nodo Plaza Ñuñoa</h3><p>Cafeterías y minimarkets 24/7 para pausas activas, recarga USB y recuperación.</p><div class="node-meta">☎ Wi-Fi &amp; Carga USB · Prevención Fatiga</div></div>
+        <div class="node-card" data-cat="ruta"><span class="node-badge">Estación en Ruta</span><h3>Eje Costanera / Av. Vitacura</h3><p>Estaciones iluminadas con vigilancia 24/7, aire/neumáticos y auxilio vehicular.</p><div class="node-meta">☎ Auxilio Vehicular · Espera Protegida</div></div>
+        <div class="node-card" data-cat="bajon"><span class="node-badge">El Bajón 24/7</span><h3>Barrio Lastarria · Santiago Centro</h3><p>Circuito bohemio y turístico con atención multilenguaje y orientación PDI.</p><div class="node-meta">☎ Soporte 7 Idiomas · Zona Turística</div></div>
+        <div class="node-card" data-cat="salud"><span class="node-badge">Resguardo &amp; Salud</span><h3>Farmacias y Atención Las Condes</h3><p>Referencias rápidas de urgencia médica y primeros auxilios conectadas con SAMU (131).</p><div class="node-meta">☎ Enlace SAMU 131 · Coordenadas GPS</div></div>
+        <div class="node-card" data-cat="ruta"><span class="node-badge">Estación en Ruta</span><h3>Anillo Américo Vespucio / Terminales</h3><p>Puntos interurbanos iluminados con resguardo temporal y Caja Negra GPS.</p><div class="node-meta">☎ Monitoreo de Trayecto · 24/7</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="consular" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Protección a Visitantes Extranjeros</span>
+        <h2>Módulo Multilenguaje y Soporte Consular</h2>
+        <p>Flujos traducidos en 7 idiomas, guía ante extravío de pasaporte y enlace directo con PDI (JENAEX) y embajadas.</p>
+      </div>
+      <div class="lang-box">
+        <div class="lang-tabs" role="tablist" aria-label="Seleccionar idioma consular">
+          <button class="lang-btn active" data-lang="es">Español</button>
+          <button class="lang-btn" data-lang="en">English</button>
+          <button class="lang-btn" data-lang="pt">Português</button>
+          <button class="lang-btn" data-lang="fr">Français</button>
+          <button class="lang-btn" data-lang="de">Deutsch</button>
+          <button class="lang-btn" data-lang="it">Italiano</button>
+          <button class="lang-btn" data-lang="he">עברית</button>
+        </div>
+        <div class="lang-preview" id="langPreview">
+          <h3>Asistencia de Emergencia y Soporte Consular</h3>
+          <p>¿Perdiste tu pasaporte o necesitas orientación segura? Compartimos tu ubicación GPS con tu red de confianza, te guiamos hacia el Punto Seguro más cercano y te conectamos con PDI Extranjería (134) y tu consulado.</p>
+          <div class="lang-tags">
+            <span class="lang-tag">PDI / JENAEX: 134</span>
+            <span class="lang-tag">Carabineros: 133</span>
+            <span class="lang-tag">SAMU: 131</span>
+            <span class="lang-tag">SernamEG: 1455</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>NocheSegura / Modo Carrete (v4 Unificado)</h4>
+        <p>Ecosistema tecnológico omnicanal de prevención activa y protección urbana desarrollado por <strong>Promlandchile S.P.A.</strong> (RUT 12.244.412-0). Santiago, Región Metropolitana, Chile.</p>
+      </div>
+      <div>
+        <h4>Dirección y Contacto</h4>
+        <p>Patricio Agustín Garcés Bagnara<br>Director Ejecutivo / CEO / Productor General<br>Tel: +56 9 2808 7827</p>
+      </div>
+      <div>
+        <h4>Canales Institucionales</h4>
+        <p><a href="mailto:promlandchile@gmail.com">promlandchile@gmail.com</a><br><a href="mailto:contacto@promlandchile.cl">contacto@promlandchile.cl</a><br>Diciembre 2026</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Promlandchile S.P.A. Todos los derechos reservados.</span>
+      <span>Protegido bajo Ley N° 17.336 (Propiedad Intelectual) y Ley N° 19.039 (Propiedad Industrial) de Chile.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const waChat=document.getElementById('waChat');
+  if(waChat){
+    const flows={
+      trayecto:{user:'🛡️ Activar Trayecto Seguro',bot:'✅ <strong>Trayecto Seguro activado.</strong><br>Compartiendo ubicación en vivo con tus 2 contactos. ETA: 18 min.'},
+      cajanegra:{user:'🔋 Simular Batería <5%',bot:'⚠️ <strong>ALERTA CAJA NEGRA GPS</strong><br>Batería en <strong>4%</strong>. Última ubicación enviada a tu Red de Confianza + Punto Seguro a 120 m.'},
+      vehicular:{user:'🚗 Auxilio Vehicular',bot:'🚗 <strong>Asistencia en Ruta activa</strong><br>1. Grúa / rescate subterráneo<br>2. Mecánica, batería o neumáticos<br>3. Apertura de chapa / conductor reemplazo.'},
+      bajon:{user:'🍔 Buscar El Bajón / Pausa',bot:'🍔 <strong>Puntos abiertos ahora:</strong><br>1. Manuel Montt (3 min, QR)<br>2. Plaza Ñuñoa 24/7 (Café + USB)<br>3. Vitacura (Espera protegida).'},
+      sernameg:{user:'💜 Fono SernamEG 1455',bot:'💜 <strong>Derivación Confidencial SernamEG</strong><br>Línea gratuita 24/7: <strong>1455</strong>. Puedes enviar aviso silencioso a tu Red de Confianza.'},
+      sos:{user:'🚨 Emergencia 1 Clic',bot:'🚨 <strong>Derivación Geolocalizada:</strong><br>SAMU <strong>131</strong> · Bomberos <strong>132</strong> · Carabineros <strong>133/149</strong> · PDI <strong>134</strong> · SernamEG <strong>1455</strong>.'}
+    };
+    const add=(txt,type)=>{const d=document.createElement('div');d.className='bubble '+type;d.innerHTML=txt+'<time>'+new Date().toTimeString().slice(0,5)+'</time>';waChat.appendChild(d);waChat.scrollTop=waChat.scrollHeight;};
+    document.querySelectorAll('.wa-chip').forEach(b=>b.addEventListener('click',()=>{const f=flows[b.dataset.flow];if(!f)return;add(f.user,'out');setTimeout(()=>add(f.bot,'in'),260);}));
+  }
+  const fBtns=document.querySelectorAll('.filter-btn'),nCards=document.querySelectorAll('.node-card');
+  fBtns.forEach(b=>b.addEventListener('click',()=>{fBtns.forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;nCards.forEach(c=>c.style.display=(f==='all'||c.dataset.cat===f)?'flex':'none');}));
+  const lp=document.getElementById('langPreview');
+  if(lp){
+    const ld={
+      es:{dir:'ltr',t:'Asistencia de Emergencia y Soporte Consular',b:'¿Perdiste tu pasaporte o necesitas orientación segura? Compartimos tu ubicación GPS con tu red de confianza, te guiamos hacia el Punto Seguro más cercano y te conectamos con PDI Extranjería (134) y tu consulado.'},
+      en:{dir:'ltr',t:'Emergency Assistance & Consular Support',b:'Lost your passport or need safe guidance? We share your GPS location with trusted contacts, direct you to the nearest Safe Point, and connect you with PDI Foreigners Unit (134) and your embassy.'},
+      pt:{dir:'ltr',t:'Assistência de Emergência e Suporte Consular',b:'Perdeu seu passaporte ou precisa de orientação segura? Compartilhamos sua localização GPS com contatos de confiança, indicamos o Ponto Seguro mais próximo e conectamos você à PDI (134) e ao seu consulado.'},
+      fr:{dir:'ltr',t:'Assistance d’Urgence et Support Consulaire',b:'Passeport perdu ou besoin d’orientation sécurisée ? Nous partageons votre position GPS avec vos proches, vous guidons vers le Point Sûr le plus proche et vous relions à la PDI (134) et à votre consulat.'},
+      de:{dir:'ltr',t:'Notfallhilfe und Konsularische Unterstützung',b:'Reisepass verloren oder sichere Orientierung benötigt? Wir teilen Ihren GPS-Standort mit Vertrauenspersonen, führen Sie zum nächsten Sicheren Punkt und verbinden Sie mit der PDI (134) und Ihrem Konsulat.'},
+      it:{dir:'ltr',t:'Assistenza di Emergenza e Supporto Consolare',b:'Hai perso il passaporto o hai bisogno di orientamento sicuro? Condividiamo la tua posizione GPS con i tuoi contatti di fiducia, ti guidiamo al Punto Sicuro più vicino e ti colleghiamo alla PDI (134) e al consolato.'},
+      he:{dir:'rtl',t:'סיוע חירום ותמיכה קונסולרית',b:'איבדת את הדרכון או זקוק להכוונה בטוחה? אנו משתפים את מיקום ה-GPS שלך עם אנשי קשר מהימנים, מכוונים אותך לנקודה הבטוחה הקרובה ומחברים אותך ל-PDI (134) ולקונסוליה שלך.'}
+    };
+    document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.lang-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');const d=ld[b.dataset.lang];if(!d)return;lp.setAttribute('dir',d.dir);lp.querySelector('h3').textContent=d.t;lp.querySelector('p').textContent=d.b;}));
+  }
+  const ki=document.getElementById('kbInput'),kr=document.getElementById('kbResult');
+  if(ki&&kr){
+    ki.addEventListener('input',()=>{
+      const v=ki.value.toLowerCase();
+      if(/transfer|banco|250|100|clave|urgente|pago/.test(v)){kr.className='kb-result warn';kr.textContent='⚠️ Reto cognitivo activado (IA On-Device): confirma esta operación antes de continuar.';}
+      else{kr.className='kb-result';kr.textContent='✅ Estado: Escritura normal. El filtro IA On-Device monitorea localmente.';}
+    });
+  }
+})();
+</script>
+</body>
+</html>
